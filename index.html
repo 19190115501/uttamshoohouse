@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoe House – Buy &amp; Sell Shoes</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#1d1b19;--mute:#6b665f;--line:#e8e2d8;--brand:#d9480f;--brand2:#b13a0a;--ok:#2b8a3e;--warn:#e67700;--bad:#c92a2a;--chip:#f1ebe0}
+@media(prefers-color-scheme:dark){:root{--bg:#161412;--card:#201d1a;--ink:#f3eee7;--mute:#a39b8f;--line:#33302b;--brand:#ff7a3d;--brand2:#ff9460;--chip:#2a2622}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px;cursor:pointer;margin-right:auto}
+.logo b{color:var(--brand)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;cursor:pointer}
+nav a:hover{background:var(--chip)}
+nav a.on{background:var(--brand);color:#fff}
+nav a.admin{border:1px dashed var(--mute)}
+nav a.admin.on{border-color:var(--brand)}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 4px;letter-spacing:-.5px}
+h2{font-size:20px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 16px}
+.btn{display:inline-block;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools>*{flex:1;min-width:140px}.tools input{flex:3;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.p{cursor:pointer;transition:transform .15s}.p:hover{transform:translateY(-3px)}
+.p img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--chip)}
+.p .in{padding:12px}
+.p .n{font-weight:700}.p .m{color:var(--mute);font-size:13px}
+.p .pr{font-weight:800;font-size:18px;margin-top:4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--mute)}
+.tag.approved{background:#d3f9d8;color:#2b8a3e}.tag.pending{background:#fff3bf;color:#9c6500}.tag.rejected,.tag.blocked{background:#ffe3e3;color:#c92a2a}.tag.sold{background:#e5dbff;color:#5f3dc4}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:460px;margin:20px auto}
+.box.wide{max-width:none;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px}.stat span{color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 10px}
+.thumb{width:48px;height:36px;object-fit:cover;border-radius:6px;background:var(--chip)}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modal{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.modal .card{grid-template-columns:1fr}}
+.modal img.big{width:100%;height:100%;min-height:240px;object-fit:cover}
+.modal .body{padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:99;font-weight:600}
+.hero{background:linear-gradient(120deg,var(--brand),#f59f00);color:#fff;border-radius:18px;padding:30px 26px;margin-bottom:22px}
+.hero h1{font-size:34px;margin:0 0 6px}.hero p{margin:0 0 14px;opacity:.95}
+.hero .btn{background:#fff;color:var(--brand2)}
+.hint{background:var(--chip);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--mute);margin-top:12px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#preview{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px;display:none}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+
+<header><div class="bar">
+  <div class="logo" onclick="go('shop')">👟 Shoe<b>House</b></div>
+  <nav id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<div id="layer"></div>
+<div class="note">Demo site: data is saved in this browser only (no real server or payments).</div>
+
+<script>
+/* ---------- storage ---------- */
+const KEY='shoehouse_v1';
+let mem=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function shoe(c,a,bg){const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 225"><rect width="300" height="225" fill="${bg}"/><ellipse cx="150" cy="182" rx="118" ry="9" fill="#0002"/><path d="M42 140 Q40 100 72 94 L112 88 Q132 66 154 82 L206 102 Q262 108 266 140 L266 154 L42 154Z" fill="${c}"/><rect x="38" y="150" width="232" height="22" rx="11" fill="#fff"/><path d="M114 90 L128 108 M134 86 L148 106 M154 88 L168 108" stroke="${a}" stroke-width="6" stroke-linecap="round"/><path d="M60 128 Q110 112 150 128" stroke="${a}" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+async function seed(){
+  const now=Date.now();
+  const mk=async(name,email,pw,role)=>({id:'u'+Math.random().toString(36).slice(2,8),name,email,pass:await sha(pw),role,blocked:false,created:now});
+  const admin=await mk('Admin','admin@shoehouse.com','admin123','admin');
+  const seller=await mk('Demo Seller','seller@demo.com','seller123','seller');
+  const buyer=await mk('Demo Buyer','buyer@demo.com','buyer123','buyer');
+  const P=(n,b,cat,sz,cond,pr,col,acc,bg,d)=>({id:'p'+Math.random().toString(36).slice(2,8),seller:seller.id,name:n,brand:b,cat,size:sz,cond,price:pr,desc:d,img:shoe(col,acc,bg),status:'approved',created:now});
+  return {users:[admin,seller,buyer],orders:[],session:null,products:[
+    P('Air Runner 270','Nike','Sneakers','UK 9','New',6499,'#e03131','#fff','#ffe8cc','Lightweight daily trainer with cushioned sole.'),
+    P('Classic Leather Oxford','Bata','Formal','UK 8','New',2499,'#5c3d2e','#d9a066','#f1e6d8','Genuine leather formal shoe for office and weddings.'),
+    P('Ultra Boost Lite','Adidas','Sports','UK 10','Like new',4200,'#1c7ed6','#fff','#e7f5ff','Worn twice. Excellent grip, comes with box.'),
+    P('Trail Hiker Pro','Woodland','Boots','UK 9','Good',3100,'#5f6b3a','#f0e68c','#f1f3e3','Waterproof hiking boot, resoled last year.'),
+    P('Street Canvas Low','Converse','Sneakers','UK 7','New',2799,'#212529','#fff','#e9ecef','Timeless canvas low top.'),
+    P('Comfort Slide','Puma','Sandals','UK 8','Like new',999,'#7048e8','#fff','#f3f0ff','Soft foam slides, perfect for home and travel.'),
+    P('Court Pro Kids','Reebok','Kids','UK 3','Good',1200,'#f08c00','#fff','#fff9db','Kids school sports shoes.'),
+    P('Block Heel Sandal','Metro','Women','UK 5','New',1799,'#c2255c','#ffd8e8','#fff0f6','Elegant block heel for parties.')
+  ]};
+}
+async function load(){
+  if(mem) return mem;
+  try{const r=localStorage.getItem(KEY);if(r){mem=JSON.parse(r);return mem}}catch(e){}
+  mem=await seed();save();return mem;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch(e){toast('Storage full – use a smaller photo');return false}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const me=()=>mem.users.find(u=>u.id===mem.session)||null;
+let cart=[];try{cart=JSON.parse(sessionStorage.getItem('sh_cart')||'[]')}catch(e){}
+const saveCart=()=>{try{sessionStorage.setItem('sh_cart',JSON.stringify(cart))}catch(e){}};
+
+/* ---------- routing ---------- */
+const go=r=>{location.hash=r};
+const route=()=>(location.hash.slice(1)||'shop');
+function renderNav(){
+  const u=me(),r=route();
+  const l=(id,t,c='')=>`<a class="${c} ${r===id?'on':''}" onclick="go('${id}')">${t}</a>`;
+  let h=l('shop','Buy');
+  h+=l('sell','Sell');
+  h+=l('cart',`Cart${cart.length?' ('+cart.length+')':''}`);
+  if(u&&u.role!=='admin') h+=l('account','My Account');
+  if(u) h+=`<a onclick="logout()">Logout (${esc(u.name.split(' ')[0])})</a>`; else h+=l('login','Login');
+  h+=l('admin','Admin','admin');
+  $('#nav').innerHTML=h;
+}
+async function render(){
+  await load();renderNav();
+  const r=route(),fn={shop:vShop,sell:vSell,login:vLogin,register:vRegister,cart:vCart,account:vAccount,admin:vAdmin}[r]||vShop;
+  $('#app').innerHTML='';fn();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+
+/* ---------- shop ---------- */
+let F={q:'',cat:'All',sort:'new'};
+function vShop(){
+  const cats=['All',...new Set(mem.products.filter(p=>p.status==='approved').map(p=>p.cat))];
+  $('#app').innerHTML=`<div class="hero"><h1>Buy &amp; sell shoes, easily.</h1><p>Find new and pre-loved shoes from sellers near you — or list your own pair in a minute.</p><button class="btn" onclick="go('sell')">Start selling</button></div>
+  <div class="tools"><input id="q" placeholder="Search brand or name…" value="${esc(F.q)}">
+  <select id="cat">${cats.map(c=>`<option ${c===F.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <select id="sort"><option value="new">Newest</option><option value="lo" ${F.sort==='lo'?'selected':''}>Price: low to high</option><option value="hi" ${F.sort==='hi'?'selected':''}>Price: high to low</option></select></div>
+  <div class="grid" id="g"></div>`;
+  const draw=()=>{
+    let L=mem.products.filter(p=>p.status==='approved'&&(F.cat==='All'||p.cat===F.cat)&&(p.name+' '+p.brand).toLowerCase().includes(F.q.toLowerCase()));
+    L.sort((a,b)=>F.sort==='lo'?a.price-b.price:F.sort==='hi'?b.price-a.price:b.created-a.created);
+    $('#g').innerHTML=L.length?L.map(p=>`<div class="card p" onclick="openP('${p.id}')"><img src="${p.img}" alt="${esc(p.name)}"><div class="in"><div class="n">${esc(p.name)}</div><div class="m">${esc(p.brand)} · ${esc(p.size)} · ${esc(p.cond)}</div><div class="pr">${money(p.price)}</div></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">No shoes found.</div>';
+  };
+  $('#q').oninput=e=>{F.q=e.target.value;draw()};
+  $('#cat').onchange=e=>{F.cat=e.target.value;draw()};
+  $('#sort').onchange=e=>{F.sort=e.target.value;draw()};
+  draw();
+}
+function openP(id){
+  const p=mem.products.find(x=>x.id===id),s=mem.users.find(u=>u.id===p.seller);
+  $('#layer').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div class="card"><img class="big" src="${p.img}" alt=""><div class="body">
+  <span class="tag">${esc(p.cat)}</span><h2 style="margin:8px 0 2px">${esc(p.name)}</h2><div class="m" style="color:var(--mute)">${esc(p.brand)} · ${esc(p.size)} · ${esc(p.cond)}</div>
+  <div style="font-size:26px;font-weight:800;margin:10px 0">${money(p.price)}</div><p>${esc(p.desc)||'No description.'}</p>
+  <p class="m" style="color:var(--mute);font-size:13px">Sold by ${esc(s?s.name:'Seller')}</p>
+  <div class="row"><button class="btn" onclick="addCart('${p.id}',true)">Buy now</button><button class="btn ghost" onclick="addCart('${p.id}')">Add to cart</button><button class="btn ghost" onclick="closeM()">Close</button></div></div></div></div>`;
+}
+const closeM=()=>$('#layer').innerHTML='';
+function addCart(id,now){
+  if(!cart.includes(id)) cart.push(id);
+  saveCart();closeM();renderNav();
+  if(now) go('cart'); else toast('Added to cart');
+}
+
+/* ---------- cart / checkout ---------- */
+function vCart(){
+  const items=cart.map(id=>mem.products.find(p=>p.id===id)).filter(p=>p&&p.status==='approved');
+  if(!items.length){$('#app').innerHTML='<h1>Your cart</h1><div class="empty">Cart is empty.<br><br><button class="btn" onclick="go(\'shop\')">Browse shoes</button></div>';return}
+  const total=items.reduce((a,p)=>a+p.price,0),u=me();
+  $('#app').innerHTML=`<h1>Your cart</h1><div class="scroll"><table>${items.map(p=>`<tr><td><img class="thumb" src="${p.img}" alt=""></td><td><b>${esc(p.name)}</b><br><span class="sub">${esc(p.size)} · ${esc(p.cond)}</span></td><td>${money(p.price)}</td><td><button class="btn sm ghost" onclick="rmCart('${p.id}')">Remove</button></td></tr>`).join('')}</table></div>
+  <h2>Total: ${money(total)}</h2>
+  ${u?`<div class="box wide"><h3 style="margin:0">Delivery details</h3><div class="two"><div><label>Full name</label><input id="cn" value="${esc(u.name)}"></div><div><label>Phone</label><input id="cp" inputmode="tel"></div></div><label>Address</label><textarea id="ca"></textarea><label>Payment</label><select id="cm"><option>Cash on delivery</option><option>UPI (pay on delivery)</option></select><p><button class="btn" onclick="checkout()">Place order</button></p></div>`
+  :`<div class="hint">Please login to place your order.</div><p><button class="btn" onclick="go('login')">Login / Register</button></p>`}`;
+}
+function rmCart(id){cart=cart.filter(x=>x!==id);saveCart();renderNav();vCart()}
+function checkout(){
+  const n=$('#cn').value.trim(),ph=$('#cp').value.trim(),ad=$('#ca').value.trim();
+  if(!n||ph.length<8||!ad) return toast('Fill name, phone and address');
+  const items=cart.map(id=>mem.products.find(p=>p.id===id)).filter(p=>p&&p.status==='approved');
+  const o={id:'ORD'+Date.now().toString().slice(-7),buyer:mem.session,items:items.map(p=>({id:p.id,name:p.name,price:p.price,seller:p.seller})),total:items.reduce((a,p)=>a+p.price,0),name:n,phone:ph,address:ad,pay:$('#cm').value,date:Date.now()};
+  items.forEach(p=>p.status='sold');mem.orders.push(o);save();cart=[];saveCart();renderNav();
+  $('#app').innerHTML=`<div class="box" style="text-align:center"><div style="font-size:46px">✅</div><h2>Order placed!</h2><p>Order <b>${o.id}</b> · ${money(o.total)}<br>The seller will contact you on ${esc(ph)}.</p><button class="btn" onclick="go('account')">View my orders</button></div>`;
+}
+
+/* ---------- auth ---------- */
+async function doLogin(email,pw,adminOnly){
+  const u=mem.users.find(x=>x.email===email.trim().toLowerCase());
+  if(!u||u.pass!==await sha(pw)) return toast('Wrong email or password');
+  if(u.blocked) return toast('This account is blocked');
+  if(adminOnly&&u.role!=='admin') return toast('Not an admin account');
+  if(!adminOnly&&u.role==='admin') return toast('Admins: use the Admin tab');
+  mem.session=u.id;save();toast('Welcome, '+u.name);
+  go(u.role==='admin'?'admin':u.role==='seller'?'sell':'shop');render();
+}
+function vLogin(){
+  $('#app').innerHTML=`<div class="box"><h1>Login</h1><p class="sub">Buyers and sellers sign in here.</p>
+  <label>Email</label><input id="e" type="email" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password">
+  <p><button class="btn" id="b" style="width:100%">Login</button></p>
+  <p class="sub" style="text-align:center">New here? <a href="#register" style="color:var(--brand)">Create account</a></p>
+  <div class="hint">Demo: seller@demo.com / seller123 · buyer@demo.com / buyer123</div></div>`;
+  $('#b').onclick=()=>doLogin($('#e').value,$('#p').value,false);
+  $('#p').onkeydown=e=>{if(e.key==='Enter')$('#b').click()};
+}
+function vRegister(){
+  $('#app').innerHTML=`<div class="box"><h1>Create account</h1>
+  <label>Full name</label><input id="n"><label>Email</label><input id="e" type="email"><label>Password (min 6)</label><input id="p" type="password">
+  <label>I want to</label><select id="r"><option value="buyer">Buy shoes</option><option value="seller">Sell shoes (seller)</option></select>
+  <p><button class="btn" id="b" style="width:100%">Register</button></p><p class="sub" style="text-align:center">Have an account? <a href="#login" style="color:var(--brand)">Login</a></p></div>`;
+  $('#b').onclick=async()=>{
+    const n=$('#n').value.trim(),e=$('#e').value.trim().toLowerCase(),p=$('#p').value;
+    if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<6) return toast('Check name, email and password (6+ chars)');
+    if(mem.users.some(u=>u.email===e)) return toast('Email already registered');
+    const u={id:'u'+Math.random().toString(36).slice(2,8),name:n,email:e,pass:await sha(p),role:$('#r').value,blocked:false,created:Date.now()};
+    mem.users.push(u);mem.session=u.id;save();toast('Account created');go(u.role==='seller'?'sell':'shop');render();
+  };
+}
+function logout(){mem.session=null;save();cart=[];saveCart();toast('Logged out');go('shop');render()}
+
+/* ---------- seller upload ---------- */
+let imgData='';
+function vSell(){
+  const u=me();
+  if(!u) return $('#app').innerHTML=`<div class="box"><h1>Sell your shoes</h1><p class="sub">Login as a seller to upload your shoes.</p><button class="btn" onclick="go('login')">Login</button> <button class="btn ghost" onclick="go('register')">Register as seller</button></div>`;
+  if(u.role!=='seller') return $('#app').innerHTML=`<div class="box"><h1>Sellers only</h1><p class="sub">Your account is a ${esc(u.role)} account. Register a new seller account to list shoes.</p></div>`;
+  imgData='';
+  $('#app').innerHTML=`<h1>Upload a shoe</h1><p class="sub">Your listing goes live after admin approval.</p>
+  <div class="box wide" style="max-width:640px"><label>Photo</label><input type="file" id="f" accept="image/*"><img id="preview" alt="preview">
+  <label>Shoe name</label><input id="n" placeholder="e.g. Air Runner 270">
+  <div class="two"><div><label>Brand</label><input id="b"></div><div><label>Category</label><select id="c"><option>Sneakers</option><option>Sports</option><option>Formal</option><option>Boots</option><option>Sandals</option><option>Women</option><option>Kids</option></select></div>
+  <div><label>Size</label><input id="s" placeholder="UK 9"></div><div><label>Condition</label><select id="d"><option>New</option><option>Like new</option><option>Good</option><option>Used</option></select></div></div>
+  <label>Price (₹)</label><input id="pr" type="number" min="1" inputmode="numeric"><label>Description</label><textarea id="ds"></textarea>
+  <p><button class="btn" id="go">Submit for approval</button></p></div>
+  <h2>My listings</h2><div id="my"></div>`;
+  $('#f').onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.78);const pv=$('#preview');pv.src=imgData;pv.style.display='block'};
+    im.onerror=()=>toast('Could not read image');im.src=URL.createObjectURL(f);
+  };
+  $('#go').onclick=()=>{
+    const v=id=>$('#'+id).value.trim(),pr=Number(v('pr'));
+    if(!imgData) return toast('Please add a photo');
+    if(!v('n')||!v('b')||!v('s')||!(pr>0)) return toast('Fill name, brand, size and price');
+    mem.products.push({id:'p'+Math.random().toString(36).slice(2,8),seller:u.id,name:v('n'),brand:v('b'),cat:v('c'),size:v('s'),cond:v('d'),price:pr,desc:v('ds'),img:imgData,status:'pending',created:Date.now()});
+    if(save()){toast('Submitted! Waiting for approval');vSell()}else mem.products.pop();
+  };
+  const mine=mem.products.filter(p=>p.seller===u.id);
+  $('#my').innerHTML=mine.length?`<div class="scroll"><table>${mine.map(p=>`<tr><td><img class="thumb" src="${p.img}" alt=""></td><td><b>${esc(p.name)}</b><br><span class="sub">${esc(p.brand)} · ${esc(p.size)}</span></td><td>${money(p.price)}</td><td><span class="tag ${p.status}">${p.status}</span></td><td><button class="btn sm bad" onclick="delP('${p.id}','sell')">Delete</button></td></tr>`).join('')}</table></div>`:'<div class="empty">No listings yet.</div>';
+}
+function delP(id,back){if(!confirm('Delete this listing?'))return;mem.products=mem.products.filter(p=>p.id!==id);save();back==='sell'?vSell():vAdmin()}
+
+/* ---------- account ---------- */
+function vAccount(){
+  const u=me();if(!u) return vLogin();
+  const os=mem.orders.filter(o=>o.buyer===u.id).reverse();
+  const sold=mem.orders.flatMap(o=>o.items.filter(i=>i.seller===u.id).map(i=>({...i,oid:o.id,buyer:o.name,phone:o.phone,address:o.address})));
+  $('#app').innerHTML=`<h1>My account</h1><p class="sub">${esc(u.name)} · ${esc(u.email)} · <span class="tag">${u.role}</span></p>
+  <h2>My orders</h2>${os.length?`<div class="scroll"><table><tr><th>Order</th><th>Items</th><th>Total</th><th>Date</th></tr>${os.map(o=>`<tr><td>${o.id}</td><td>${o.items.map(i=>esc(i.name)).join(', ')}</td><td>${money(o.total)}</td><td>${new Date(o.date).toLocaleDateString()}</td></tr>`).join('')}</table></div>`:'<div class="empty">No orders yet.</div>'}
+  ${u.role==='seller'?`<h2>Items I sold</h2>${sold.length?`<div class="scroll"><table><tr><th>Order</th><th>Shoe</th><th>Price</th><th>Buyer</th><th>Contact</th></tr>${sold.map(i=>`<tr><td>${i.oid}</td><td>${esc(i.name)}</td><td>${money(i.price)}</td><td>${esc(i.buyer)}</td><td>${esc(i.phone)}<br><span class="sub">${esc(i.address)}</span></td></tr>`).join('')}</table></div>`:'<div class="empty">Nothing sold yet.</div>'}`:''}`;
+}
+
+/* ---------- admin ---------- */
+let AT='listings';
+function vAdmin(){
+  const u=me();
+  if(!u||u.role!=='admin'){
+    $('#app').innerHTML=`<div class="box"><h1>🔐 Admin login</h1><p class="sub">Restricted area for site administrators.</p>
+    <label>Admin email</label><input id="e" type="email"><label>Password</label><input id="p" type="password">
+    <p><button class="btn" id="b" style="width:100%">Login as admin</button></p>
+    <div class="hint">Demo admin: admin@shoehouse.com / admin123<br>Change it before going live.</div></div>`;
+    $('#b').onclick=()=>doLogin($('#e').value,$('#p').value,true);
+    $('#p').onkeydown=e=>{if(e.key==='Enter')$('#b').click()};
+    return;
+  }
+  const pend=mem.products.filter(p=>p.status==='pending').length,rev=mem.orders.reduce((a,o)=>a+o.total,0);
+  const un=id=>(mem.users.find(x=>x.id===id)||{name:'?'}).name;
+  const tabs={listings:'Listings',users:'Users',orders:'Orders'};
+  let body='';
+  if(AT==='listings') body=`<div class="scroll"><table><tr><th></th><th>Shoe</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr>${[...mem.products].reverse().map(p=>`<tr><td><img class="thumb" src="${p.img}" alt=""></td><td><b>${esc(p.name)}</b><br><span class="sub">${esc(p.brand)} · ${esc(p.size)}</span></td><td>${esc(un(p.seller))}</td><td>${money(p.price)}</td><td><span class="tag ${p.status}">${p.status}</span></td><td class="row">${p.status!=='approved'&&p.status!=='sold'?`<button class="btn sm ok" onclick="setS('${p.id}','approved')">Approve</button>`:''}${p.status==='pending'?`<button class="btn sm ghost" onclick="setS('${p.id}','rejected')">Reject</button>`:''}<button class="btn sm bad" onclick="delP('${p.id}','admin')">Delete</button></td></tr>`).join('')}</table></div>`;
+  if(AT==='users') body=`<div class="scroll"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>${mem.users.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${x.role}</td><td><span class="tag ${x.blocked?'blocked':'approved'}">${x.blocked?'blocked':'active'}</span></td><td>${x.role==='admin'?'':`<button class="btn sm ghost" onclick="blk('${x.id}')">${x.blocked?'Unblock':'Block'}</button> <button class="btn sm bad" onclick="delU('${x.id}')">Delete</button>`}</td></tr>`).join('')}</table></div>`;
+  if(AT==='orders') body=mem.orders.length?`<div class="scroll"><table><tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Payment</th><th>Delivery</th></tr>${[...mem.orders].reverse().map(o=>`<tr><td>${o.id}</td><td>${esc(o.name)}<br><span class="sub">${esc(o.phone)}</span></td><td>${o.items.map(i=>esc(i.name)).join(', ')}</td><td>${money(o.total)}</td><td>${esc(o.pay)}</td><td>${esc(o.address)}</td></tr>`).join('')}</table></div>`:'<div class="empty">No orders yet.</div>';
+  $('#app').innerHTML=`<h1>Admin dashboard</h1><p class="sub">Logged in as ${esc(u.name)}</p>
+  <div class="stats"><div class="stat"><b>${mem.users.length}</b><span>Users</span></div><div class="stat"><b>${mem.products.length}</b><span>Listings</span></div><div class="stat"><b>${pend}</b><span>Pending approval</span></div><div class="stat"><b>${mem.orders.length}</b><span>Orders</span></div><div class="stat"><b>${money(rev)}</b><span>Sales value</span></div></div>
+  <div class="tabs">${Object.entries(tabs).map(([k,v])=>`<button class="${AT===k?'on':''}" onclick="AT='${k}';vAdmin()">${v}${k==='listings'&&pend?' ('+pend+')':''}</button>`).join('')}</div>${body}`;
+}
+function setS(id,s){mem.products.find(p=>p.id===id).status=s;save();vAdmin()}
+function blk(id){const x=mem.users.find(u=>u.id===id);x.blocked=!x.blocked;save();vAdmin()}
+function delU(id){if(!confirm('Delete this user and their listings?'))return;mem.users=mem.users.filter(u=>u.id!==id);mem.products=mem.products.filter(p=>p.seller!==id);save();vAdmin()}
+
+render();
+</script>
+</body>
+</html>
